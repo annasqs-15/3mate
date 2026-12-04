@@ -4006,7 +4006,7 @@ function commitPlayerMove(mv){
     playSound(getMoveSoundType(mv));
     showTemporaryFeedback('');
     if(state.puzzleMoveIndex>=puzzle.moves.length){ renderBoard(); triggerPieceBulgeAt(toAlg); setTimeout(function(){completeCurrentPuzzle('solved');},300); }
-    else { state.status='opponent-move'; renderAll(); triggerPieceBulgeAt(toAlg); setTimeout(playOpponentReply,520); }
+    else { state.status='opponent-move'; renderAll(); triggerPieceBulgeAt(toAlg); setTimeout(playOpponentReply,300); }
   }else{
     recordDailyMistake();
   }
