@@ -3763,6 +3763,9 @@ function getMoveSoundType(move){
   if(move.capture || move.isEnPassant) return 'capture';
   return 'move';
 }
+function playMoveSound(move){
+  playSound(getMoveSoundType(move));
+}
 
 /* ---- daily challenge selection ---- */
 function hashString(str){
@@ -4020,7 +4023,7 @@ function commitPlayerMove(mv){
     setPlayerMoveBadge(toAlg,displayLabel);
     state.puzzleMoveIndex++;
     state.lastCorrectMoveIndex=state.puzzleMoveIndex;
-    playSound(getMoveSoundType(mv));
+    playMoveSound(mv);
     showTemporaryFeedback('');
     if(state.puzzleMoveIndex>=puzzle.moves.length){ renderBoard(); triggerPieceBulgeAt(toAlg); setTimeout(function(){completeCurrentPuzzle('solved');},300); }
     else { state.status='opponent-move'; renderAll(); triggerPieceBulgeAt(toAlg); setTimeout(playOpponentReply,300); }
@@ -4039,7 +4042,7 @@ function playOpponentReply(){
   if(info.capturedId) removePieceWithFade(info.capturedId);
   state.lastMove={from:algebraic(mv.from),to:algebraic(mv.to),good:false}; state.puzzleMoveIndex++;
   state.lastCorrectMoveIndex=state.puzzleMoveIndex;
-  playSound(getMoveSoundType(mv)); state.status='player-turn'; renderAll(); triggerPieceBulgeAt(algebraic(mv.to));
+  playMoveSound(mv); state.status='player-turn'; renderAll(); triggerPieceBulgeAt(algebraic(mv.to));
 }
 function expectedFromNow(){
   const p=PUZZLES[state.currentPuzzleIndex]; return p && p.moves[state.puzzleMoveIndex] ? p.moves[state.puzzleMoveIndex] : null;
