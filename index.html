@@ -28,6 +28,8 @@
 <link rel="preload" as="audio" href="assets/audio/Capture.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/GenericNotify.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/Berserk.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/Confirmation.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/Select.ogg" type="audio/ogg">
 <title>3mate — Chess Puzzles</title>
 <style>
 :root{
@@ -3695,7 +3697,9 @@ const SOUND_ASSETS={
   move:'assets/audio/Move.ogg',
   capture:'assets/audio/Capture.ogg',
   check:'assets/audio/GenericNotify.ogg',
-  checkmate:'assets/audio/Berserk.ogg'
+  checkmate:'assets/audio/Berserk.ogg',
+  playerCheck:'assets/audio/Confirmation.ogg',
+  playerCheckmate:'assets/audio/Select.ogg'
 };
 const samplePlayers={};
 const SOUND_GAIN=1.0;
@@ -3765,6 +3769,10 @@ function getMoveSoundType(move){
 }
 function playMoveSound(move){
   playSound(getMoveSoundType(move));
+}
+function playPlayerMoveSound(move){
+  const kind=getMoveSoundType(move);
+  playSound(kind==='check'?'playerCheck':kind==='checkmate'?'playerCheckmate':kind);
 }
 
 /* ---- daily challenge selection ---- */
@@ -4023,7 +4031,7 @@ function commitPlayerMove(mv){
     setPlayerMoveBadge(toAlg,displayLabel);
     state.puzzleMoveIndex++;
     state.lastCorrectMoveIndex=state.puzzleMoveIndex;
-    playMoveSound(mv);
+    playPlayerMoveSound(mv);
     showTemporaryFeedback('');
     if(state.puzzleMoveIndex>=puzzle.moves.length){ renderBoard(); triggerPieceBulgeAt(toAlg); setTimeout(function(){completeCurrentPuzzle('solved');},300); }
     else { state.status='opponent-move'; renderAll(); triggerPieceBulgeAt(toAlg); setTimeout(playOpponentReply,300); }
