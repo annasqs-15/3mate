@@ -23,6 +23,11 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iODAlIj4KICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxZjI1MzAiLz4KICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE0MTcxYyIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMC4xNSIgeTE9IjAiIHgyPSIwLjg1IiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZjdkZDllIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iI2U4YjM0YyIvPgogICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYzk4ZjJjIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwNCIgZmlsbD0idXJsKCNiZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU2LDI1Nikgc2NhbGUoOS4yKSB0cmFuc2xhdGUoLTIyLjUsLTE5KSI+CiAgPGcgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjNGEzNDEzIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxyZWN0IHg9IjIxIiB5PSIxLjYiIHdpZHRoPSIzIiBoZWlnaHQ9IjcuNCIgcng9Ii41Ii8+CiAgICA8cmVjdCB4PSIxOCIgeT0iNC40IiB3aWR0aD0iOSIgaGVpZ2h0PSIyLjciIHJ4PSIuNSIvPgogICAgPGNpcmNsZSBjeD0iMjIuNSIgY3k9IjEyLjgiIHI9IjIuNSIvPgogICAgPHBhdGggZD0iTTIyLjUsMTUuNSBDMTcsMTcuMiAxNC41LDIwLjUgMTUuMywyNS4xIEMxMy42LDI2IDEyLjQsMjcuNSAxMi40LDI5LjIgTDMyLjYsMjkuMiBDMzIuNiwyNy41IDMxLjQsMjYgMjkuNywyNS4xIEMzMC41LDIwLjUgMjgsMTcuMiAyMi41LDE1LjUgWiIvPgogICAgPHJlY3QgeD0iMTAiIHk9IjI5LjIiIHdpZHRoPSIyNSIgaGVpZ2h0PSIzLjEiIHJ4PSIxLjUiLz4KICAgIDxyZWN0IHg9IjcuNSIgeT0iMzIuMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMuNSIgcng9IjEuNyIvPgogIDwvZz4KPC9nPgo8L3N2Zz4K">
 <link rel="preload" as="image" href="assets/best-move.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/brilliant-move.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/chessboard-reference.jpg" fetchpriority="high">
+<link rel="preload" as="audio" href="assets/audio/Move.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/Capture.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/GenericNotify.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/Error.ogg" type="audio/ogg">
 <title>3mate — Chess Puzzles</title>
 <style>
 :root{
@@ -86,7 +91,7 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(246,201,69,.55);
 .sq{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:filter .16s,box-shadow .16s}.sq.light{background:linear-gradient(145deg,var(--board-light),var(--board-light-shadow))}.sq.dark{background:linear-gradient(145deg,#7d9d5c,var(--board-dark))}
 .sq.last-from,.sq.last-to{box-shadow:inset 0 0 0 999px rgba(246,201,69,.34)}.sq.flash-good{box-shadow:inset 0 0 0 999px rgba(139,195,74,.38)}.sq.sel{box-shadow:inset 0 0 0 999px rgba(246,201,69,.5)}.sq.check-glow{box-shadow:inset 0 0 0 999px rgba(229,106,93,.62)}
 .coord{position:absolute;z-index:1;font-size:clamp(8px,1.5vw,12px);font-weight:800;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.12)}.coord.rank{top:5px;left:5px}.coord.file{right:5px;bottom:4px;text-transform:lowercase}.sq.light .coord{color:rgba(118,150,86,.8)}.sq.dark .coord{color:rgba(238,238,210,.72)}
-#pieceLayer,#moveBadgeLayer{position:absolute;inset:0;z-index:3;pointer-events:none}.piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;transition:left .28s var(--ease-out),top .28s var(--ease-out),transform .18s var(--ease-out),filter .18s;will-change:left,top;pointer-events:auto;z-index:3}.piece svg,.piece img{display:block;width:91%;height:91%;max-width:100%;max-height:100%;object-fit:contain;filter:none}.piece.lifted{transform:translateY(-3%) scale(1);filter:none}.piece.dragging{transition:none;z-index:9;transform:scale(1.06);filter:none}.piece.pop-in{animation:pieceIn .25s var(--ease-out)}.piece.vanish{animation:pieceOut .23s var(--ease-out) forwards}.piece-ghost{opacity:.16;filter:none;z-index:2}.piece.soft-pop,.piece.tap-bounce{animation:piecePop .34s var(--ease-out)}
+#pieceLayer,#moveBadgeLayer{position:absolute;inset:0;z-index:3;pointer-events:none}.piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;transition:left .28s var(--ease-out),top .28s var(--ease-out),transform .18s var(--ease-out),filter .18s;will-change:left,top;pointer-events:auto;z-index:3}.piece svg,.piece img{display:block;width:91%;height:91%;max-width:100%;max-height:100%;object-fit:contain;filter:none}.piece.lifted{transform:translateY(-3%) scale(1);filter:none}.piece.dragging{transition:none;z-index:9;transform:scale(1.06);filter:none}.piece.pop-in{animation:pieceIn .25s var(--ease-out)}.piece.vanish{animation:pieceOut .23s var(--ease-out) forwards}.piece-ghost{opacity:.16;filter:none;z-index:2}.piece.soft-pop,.piece.tap-bounce{animation:piecePop .22s var(--ease-out)}
 @keyframes pieceIn{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}@keyframes pieceOut{to{opacity:0;transform:scale(.6)}}@keyframes piecePop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
 .dot,.ring{position:absolute;z-index:4;pointer-events:none}.dot{width:22%;height:22%;border-radius:50%;background:rgba(36,35,33,.28);box-shadow:0 1px 2px rgba(0,0,0,.14)}.ring{inset:13%;border-radius:50%;border:5px solid rgba(36,35,33,.26)}
 .board-shroud{position:absolute;inset:0;display:none;background:rgba(21,20,18,.44);z-index:10}.board-shroud.show{display:block}.promo-row{position:absolute;z-index:20;display:flex;gap:7px;padding:10px;border-radius:15px;background:rgba(48,47,44,.96);box-shadow:var(--shadow-soft)}.promo-choice{width:58px;height:58px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center}.promo-choice:hover{background:var(--surface-3)}.promo-choice svg{width:48px;height:48px}
@@ -367,6 +372,11 @@ body::before{background:radial-gradient(380px 240px at 50% 100%,rgba(157,206,130
 .btn-primary:active{background:linear-gradient(180deg,#a5d18d 0%,#8fc176 54%,#6d9f61 100%);box-shadow:inset 0 2px 5px rgba(44,79,43,.28),inset 0 -1px 0 rgba(255,255,255,.18),0 2px 0 rgba(65,102,57,.26),0 5px 10px rgba(54,87,51,.2)}
 .btn-ghost:active{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 44%),var(--surface-2)}
 .btn-reveal:active,.btn-danger:active{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 44%),rgba(212,125,120,.16)}
+
+
+/* Supplied board artwork: the square grid stays interactive/transparent for highlights. */
+.board{background:#c1844c url("assets/chessboard-reference.jpg") center/cover no-repeat}
+.sq,.sq.light,.sq.dark{background:transparent}
 
 </style>
 </head>
@@ -3682,11 +3692,13 @@ const pieceEls = new Map(); // piece id -> stable DOM element (enables CSS-trans
 /* ---- sound ---- */
 let audioCtx=null;
 const SOUND_ASSETS={
-  move:'assets/audio/chess-move.ogg',
-  capture:'assets/audio/chess-capture.ogg'
+  move:'assets/audio/Move.ogg',
+  capture:'assets/audio/Capture.ogg',
+  check:'assets/audio/GenericNotify.ogg',
+  checkmate:'assets/audio/Error.ogg'
 };
 const samplePlayers={};
-const SOUND_GAIN=1.55;
+const SOUND_GAIN=1.0;
 function soundBoost(kind){
   return (kind==='wrong'||kind==='success'||kind==='checkmate') ? 4 : 3;
 }
@@ -3694,23 +3706,29 @@ function getCtx(){
   if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ audioCtx=null; } }
   return audioCtx;
 }
+function getSamplePlayer(kind){
+  if(!SOUND_ASSETS[kind]) return null;
+  let player=samplePlayers[kind];
+  if(!player){
+    const audio=new Audio(SOUND_ASSETS[kind]);
+    audio.preload='auto'; audio.playsInline=true; audio.volume=0.86;
+    audio.load();
+    player={audio:audio,gain:null,connected:false};
+    samplePlayers[kind]=player;
+  }
+  return player;
+}
+function warmSoundAssets(){
+  Object.keys(SOUND_ASSETS).forEach(function(kind){getSamplePlayer(kind);});
+}
 function playSample(kind){
   if(!state.soundOn || !SOUND_ASSETS[kind]) return;
   try{
-    const ctx=getCtx();
-    let player=samplePlayers[kind];
-    if(!player){
-      const audio=new Audio(SOUND_ASSETS[kind]);
-      audio.preload='auto';
-      audio.volume=0.86;
-      player={audio:audio,gain:null};
-      if(ctx){
-        const source=ctx.createMediaElementSource(audio);
-        const gain=ctx.createGain();
-        source.connect(gain); gain.connect(ctx.destination);
-        player.gain=gain;
-      }
-      samplePlayers[kind]=player;
+    const ctx=getCtx(), player=getSamplePlayer(kind); if(!player) return;
+    if(ctx && !player.connected){
+      const source=ctx.createMediaElementSource(player.audio);
+      const gain=ctx.createGain(); source.connect(gain); gain.connect(ctx.destination);
+      player.gain=gain; player.connected=true;
     }
     if(ctx && ctx.state==='suspended') ctx.resume().catch(function(){});
     if(player.gain) player.gain.gain.value=soundBoost(kind);
@@ -3735,17 +3753,8 @@ function beep(freq,dur,type,peak,boost){
   }catch(e){}
 }
 function playSound(kind){
-  if(kind==='move' || kind==='capture') playSample(kind);
+  if(SOUND_ASSETS[kind]) playSample(kind);
   else if(kind==='wrong') beep(170,0.22,'sawtooth',0.11,soundBoost(kind));
-  else if(kind==='check'){
-    beep(520,0.09,'triangle',0.105,soundBoost(kind));
-    setTimeout(function(){beep(700,0.14,'sine',0.095,soundBoost(kind));},85);
-  }
-  else if(kind==='checkmate'){
-    beep(330,0.12,'triangle',0.11,soundBoost(kind));
-    setTimeout(function(){beep(494,0.14,'sine',0.105,soundBoost(kind));},105);
-    setTimeout(function(){beep(659,0.28,'sine',0.115,soundBoost(kind));},225);
-  }
   else if(kind==='success'){ beep(523,0.09,'sine',0.13,soundBoost(kind)); setTimeout(function(){beep(659,0.09,'sine',0.13,soundBoost(kind));},90); setTimeout(function(){beep(784,0.17,'sine',0.14,soundBoost(kind));},180); }
 }
 function getMoveSoundType(move){
@@ -4388,7 +4397,7 @@ function triggerPieceTap(pieceDiv){
   pieceDiv.classList.remove('tap-bounce');
   void pieceDiv.offsetWidth;
   pieceDiv.classList.add('tap-bounce');
-  setTimeout(function(){ if(pieceDiv.parentNode) pieceDiv.classList.remove('tap-bounce'); },300);
+  setTimeout(function(){ if(pieceDiv.parentNode) pieceDiv.classList.remove('tap-bounce'); },240);
 }
 
 function boardPointerUp(e){
@@ -4717,7 +4726,7 @@ function triggerPieceBulgeAt(square){
   // Remove pop-in first so it cannot replay from opacity:0 when soft-pop ends.
   el.classList.remove('pop-in');
   el.classList.remove('soft-pop'); void el.offsetWidth; el.classList.add('soft-pop');
-  setTimeout(function(){if(el.parentNode) el.classList.remove('soft-pop');},380);
+  setTimeout(function(){if(el.parentNode) el.classList.remove('soft-pop');},250);
 }
 function ensureUnlimitedState(){
   state.stats=state.stats||{played:0,solved:0,failed:0,revealed:0,hints:0,bestRating:state.playerRating||1200,lastResult:null};
@@ -4828,6 +4837,6 @@ function renderAll(){
   updateTrainerTimer();syncSettings();renderBoard();
 }
 function experimentInit(){ensureUserId();buildSkeleton();ensureUnlimitedState();const onboarded=loadProgress();if(!onboarded){showOnboarding().then(function(){startExperimentPuzzle();});}else{showTrainingStart();}document.getElementById('soundBtn').innerHTML=state.soundOn?ICONS.soundOn:ICONS.soundOff;document.getElementById('flipBtn').innerHTML=ICONS.flip;setInterval(updateTrainerTimer,1000);setInterval(saveProgress,12000);}
-function init(){warmMoveQualityAssets();experimentInit();}
+function init(){warmMoveQualityAssets();warmSoundAssets();experimentInit();}
 init();
 </script></body></html>
