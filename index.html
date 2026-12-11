@@ -27,7 +27,7 @@
 <link rel="preload" as="audio" href="assets/audio/Move.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/Capture.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/GenericNotify.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/Error.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/Berserk.ogg" type="audio/ogg">
 <title>3mate — Chess Puzzles</title>
 <style>
 :root{
@@ -3695,7 +3695,7 @@ const SOUND_ASSETS={
   move:'assets/audio/Move.ogg',
   capture:'assets/audio/Capture.ogg',
   check:'assets/audio/GenericNotify.ogg',
-  checkmate:'assets/audio/Error.ogg'
+  checkmate:'assets/audio/Berserk.ogg'
 };
 const samplePlayers={};
 const SOUND_GAIN=1.0;
@@ -4039,7 +4039,7 @@ function playOpponentReply(){
   if(info.capturedId) removePieceWithFade(info.capturedId);
   state.lastMove={from:algebraic(mv.from),to:algebraic(mv.to),good:false}; state.puzzleMoveIndex++;
   state.lastCorrectMoveIndex=state.puzzleMoveIndex;
-  playSound(getMoveSoundType(mv)); state.status='player-turn'; renderAll(); triggerPieceBulgeAt(algebraic(mv.to));
+  playSound(state.chess.isCheckmate()?'checkmate':'move'); state.status='player-turn'; renderAll(); triggerPieceBulgeAt(algebraic(mv.to));
 }
 function expectedFromNow(){
   const p=PUZZLES[state.currentPuzzleIndex]; return p && p.moves[state.puzzleMoveIndex] ? p.moves[state.puzzleMoveIndex] : null;
