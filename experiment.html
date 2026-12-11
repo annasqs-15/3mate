@@ -27,6 +27,7 @@
 <link rel="preload" as="audio" href="assets/audio/Move.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/Capture.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/GenericNotify.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/Berserk.ogg" type="audio/ogg">
 <title>3mate — Chess Puzzles</title>
 <style>
 :root{
@@ -3694,12 +3695,12 @@ const SOUND_ASSETS={
   move:'assets/audio/Move.ogg',
   capture:'assets/audio/Capture.ogg',
   check:'assets/audio/GenericNotify.ogg',
-  checkmate:'assets/audio/Move.ogg'
+  checkmate:'assets/audio/Berserk.ogg'
 };
 const samplePlayers={};
 const SOUND_GAIN=1.0;
 function soundBoost(kind){
-  return (kind==='wrong'||kind==='success') ? 4 : 3;
+  return (kind==='wrong'||kind==='success'||kind==='checkmate') ? 4 : 3;
 }
 function getCtx(){
   if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ audioCtx=null; } }
