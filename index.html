@@ -28,8 +28,7 @@
 <link rel="preload" as="audio" href="assets/audio/Capture.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/GenericNotify.ogg" type="audio/ogg">
 <link rel="preload" as="audio" href="assets/audio/Berserk.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/LowTime.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/SocialNotify.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/Error.ogg" type="audio/ogg">
 <title>3mate — Chess Puzzles</title>
 <style>
 :root{
@@ -3696,11 +3695,10 @@ const pieceEls = new Map(); // piece id -> stable DOM element (enables CSS-trans
 let audioCtx=null;
 const SOUND_ASSETS={
   move:'assets/audio/Move.ogg',
-  capture:'assets/audio/Capture.ogg',
+  capture:'assets/audio/chess-capture.ogg',
   check:'assets/audio/GenericNotify.ogg',
   checkmate:'assets/audio/Berserk.ogg',
-  playerCheck:'assets/audio/LowTime.ogg',
-  playerCheckmate:'assets/audio/SocialNotify.ogg'
+  wrong:'assets/audio/Error.ogg'
 };
 const samplePlayers={};
 const SOUND_GAIN=1.0;
@@ -3772,8 +3770,8 @@ function playMoveSound(move){
   playSound(getMoveSoundType(move));
 }
 function playPlayerMoveSound(move){
-  const kind=getMoveSoundType(move);
-  playSound(kind==='check'?'playerCheck':kind==='checkmate'?'playerCheckmate':kind);
+  // Manual moves and revealed solution moves use the same sound mapping.
+  playMoveSound(move);
 }
 
 /* ---- daily challenge selection ---- */
@@ -4114,7 +4112,7 @@ function stepReveal(){
   const info=applyMoveToPieceList(mv); state.chess.makeMove(mv);
   if(info.capturedId) removePieceWithFade(info.capturedId);
   state.lastMove={from:algebraic(mv.from),to:algebraic(mv.to)}; state.puzzleMoveIndex++;
-  playSound(getMoveSoundType(mv)); renderBoard(); setTimeout(stepReveal,520);
+  playPlayerMoveSound(mv); renderBoard(); setTimeout(stepReveal,520);
 }
 function useHint(){
   if(state.status!=='player-turn'||state.pendingPromotion) return;
