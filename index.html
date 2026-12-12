@@ -25,10 +25,10 @@
 <link rel="preload" as="image" href="assets/brilliant-move.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/chessboard-reference.jpg" fetchpriority="high">
 <link rel="preload" as="audio" href="assets/audio/Move.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/Capture.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/GenericNotify.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/Berserk.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/Error.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/CountDown0.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/CountDown1.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/CountDown2.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/OutOfBound.ogg" type="audio/ogg">
 <title>3mate — Chess Puzzles</title>
 <style>
 :root{
@@ -3695,10 +3695,10 @@ const pieceEls = new Map(); // piece id -> stable DOM element (enables CSS-trans
 let audioCtx=null;
 const SOUND_ASSETS={
   move:'assets/audio/Move.ogg',
-  capture:'assets/audio/chess-capture.ogg',
-  check:'assets/audio/GenericNotify.ogg',
-  checkmate:'assets/audio/Berserk.ogg',
-  wrong:'assets/audio/Error.ogg'
+  capture:'assets/audio/CountDown0.ogg',
+  check:'assets/audio/CountDown1.ogg',
+  checkmate:'assets/audio/CountDown2.ogg',
+  wrong:'assets/audio/OutOfBound.ogg'
 };
 const samplePlayers={};
 const SOUND_GAIN=1.0;
