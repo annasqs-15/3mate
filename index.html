@@ -24,10 +24,11 @@
 <link rel="preload" as="image" href="assets/best-move.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/brilliant-move.png" fetchpriority="high">
 <link rel="preload" as="image" href="assets/chessboard-reference.jpg" fetchpriority="high">
-<link rel="preload" as="audio" href="assets/audio/Move.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/CountDown0.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/CountDown1.ogg" type="audio/ogg">
-<link rel="preload" as="audio" href="assets/audio/CountDown2.ogg" type="audio/ogg">
+<link rel="preload" as="audio" href="assets/audio/move-self.mp3" type="audio/mpeg">
+<link rel="preload" as="audio" href="assets/audio/capture.mp3" type="audio/mpeg">
+<link rel="preload" as="audio" href="assets/audio/move-check.mp3" type="audio/mpeg">
+<link rel="preload" as="audio" href="assets/audio/Checkmate.m4a" type="audio/mp4">
+<link rel="preload" as="audio" href="assets/audio/promote.mp3" type="audio/mpeg">
 <link rel="preload" as="audio" href="assets/audio/OutOfBound.ogg" type="audio/ogg">
 <title>3mate — Chess Puzzles</title>
 <style>
@@ -3694,10 +3695,11 @@ const pieceEls = new Map(); // piece id -> stable DOM element (enables CSS-trans
 /* ---- sound ---- */
 let audioCtx=null;
 const SOUND_ASSETS={
-  move:'assets/audio/Move.ogg',
-  capture:'assets/audio/CountDown0.ogg',
-  check:'assets/audio/CountDown1.ogg',
-  checkmate:'assets/audio/CountDown2.ogg',
+  move:'assets/audio/move-self.mp3',
+  capture:'assets/audio/capture.mp3',
+  check:'assets/audio/move-check.mp3',
+  checkmate:'assets/audio/Checkmate.m4a',
+  promote:'assets/audio/promote.mp3',
   wrong:'assets/audio/OutOfBound.ogg'
 };
 const samplePlayers={};
@@ -3763,6 +3765,7 @@ function playSound(kind){
 function getMoveSoundType(move){
   if(state.chess.isCheckmate()) return 'checkmate';
   if(state.chess.inCheck(state.chess.turn)) return 'check';
+  if(move.promotion) return 'promote';
   if(move.capture || move.isEnPassant) return 'capture';
   return 'move';
 }
