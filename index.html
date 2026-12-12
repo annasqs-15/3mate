@@ -94,7 +94,7 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(246,201,69,.55);
 .sq.last-from,.sq.last-to{box-shadow:inset 0 0 0 999px rgba(246,201,69,.34)}.sq.flash-good{box-shadow:inset 0 0 0 999px rgba(139,195,74,.38)}.sq.sel{box-shadow:inset 0 0 0 999px rgba(246,201,69,.5)}.sq.check-glow{box-shadow:inset 0 0 0 999px rgba(229,106,93,.62)}
 .coord{position:absolute;z-index:1;font-size:clamp(8px,1.5vw,12px);font-weight:800;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.12)}.coord.rank{top:5px;left:5px}.coord.file{right:5px;bottom:4px;text-transform:lowercase}.sq.light .coord{color:rgba(118,150,86,.8)}.sq.dark .coord{color:rgba(238,238,210,.72)}
 .squares-grid{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
-#pieceLayer{position:absolute;inset:0;z-index:3;pointer-events:none}#moveBadgeLayer{position:absolute;inset:0;z-index:8;pointer-events:none}.piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;transition:left .28s var(--ease-out),top .28s var(--ease-out),transform .18s var(--ease-out),filter .18s;will-change:left,top;pointer-events:auto;z-index:3}.piece svg,.piece img{display:block;width:91%;height:91%;max-width:100%;max-height:100%;object-fit:contain;filter:none}.piece.lifted{transform:none;filter:none}.piece.dragging{transition:none;z-index:9;transform-origin:50% 100%;transform:rotate(var(--drag-tilt,0deg)) scale(1.75);filter:none}.drag-drop-target{position:absolute;z-index:2;width:15.2%;height:15.2%;border-radius:50%;background:rgba(0,0,0,.15);pointer-events:none;transform:translate(-50%,-50%)}.piece.pop-in{animation:pieceIn .25s var(--ease-out)}.piece.vanish{animation:pieceOut .23s var(--ease-out) forwards}.piece-ghost{opacity:.16;filter:none;z-index:2}.piece.soft-pop,.piece.tap-bounce{animation:piecePop .22s var(--ease-out)}
+#pieceLayer{position:absolute;inset:0;z-index:3;pointer-events:none}#moveBadgeLayer{position:absolute;inset:0;z-index:8;pointer-events:none}.piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;transition:left .28s var(--ease-out),top .28s var(--ease-out),transform .18s var(--ease-out),filter .18s;will-change:left,top;pointer-events:auto;z-index:3}.piece svg,.piece img{display:block;width:91%;height:91%;max-width:100%;max-height:100%;object-fit:contain;filter:none}.piece.lifted{transform:none;filter:none}.piece.dragging{transition:left 0s,top 0s,transform .12s var(--ease-out);z-index:9;transform-origin:50% 100%;transform:rotate(var(--drag-tilt,0deg)) scale(1.75);filter:none}.drag-drop-target{position:absolute;z-index:2;width:18%;height:18%;border-radius:50%;background:rgba(0,0,0,.15);pointer-events:none;transform:translate(-50%,-50%)}.piece.pop-in{animation:pieceIn .25s var(--ease-out)}.piece.vanish{animation:pieceOut .23s var(--ease-out) forwards}.piece-ghost{opacity:.16;filter:none;z-index:2}.piece.soft-pop,.piece.tap-bounce{animation:piecePop .22s var(--ease-out)}
 @keyframes pieceIn{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}@keyframes pieceOut{to{opacity:0;transform:scale(.6)}}@keyframes piecePop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
 .dot,.ring{position:absolute;z-index:1;pointer-events:none}.dot{width:22%;height:22%;border-radius:50%;background:rgba(36,35,33,.17);box-shadow:0 1px 2px rgba(0,0,0,.08)}.ring{inset:13%;border-radius:50%;border:5px solid rgba(36,35,33,.16)}
 .board-shroud{position:absolute;inset:0;display:none;background:rgba(21,20,18,.44);z-index:10}.board-shroud.show{display:block}.promo-row{position:absolute;z-index:20;display:flex;gap:7px;padding:10px;border-radius:15px;background:rgba(48,47,44,.96);box-shadow:var(--shadow-soft)}.promo-choice{width:58px;height:58px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center}.promo-choice:hover{background:var(--surface-3)}.promo-choice svg{width:48px;height:48px}
@@ -4406,7 +4406,7 @@ function boardPointerDown(e){
     e.preventDefault();
     selectSquare(alg, idx);
     if(pieceDiv){
-      dragState = { fromAlg:alg, pointerId:e.pointerId, moved:false, startX:e.clientX, startY:e.clientY, startedAt:performance.now(), pieceChar:piece };
+      dragState = { fromAlg:alg, pointerId:e.pointerId, moved:false, startX:e.clientX, startY:e.clientY, lastX:e.clientX, tiltTimer:null, startedAt:performance.now(), pieceChar:piece };
       try{ pieceDiv.setPointerCapture(e.pointerId); }catch(err){}
       pieceDiv.classList.add('dragging');
       positionDraggedPiece(e,pieceDiv);
@@ -4431,8 +4431,15 @@ function boardPointerMove(e){
   if(!el || !boardEl) return;
   const rect = positionDraggedPiece(e,el);
   if(!rect) return;
-  const tilt=Math.max(-10,Math.min(10,dx/12));
+  const stepX=Number.isFinite(e.movementX)?e.movementX:e.clientX-dragState.lastX;
+  dragState.lastX=e.clientX;
+  // Tilt opposite the drag direction: right drag leans left, and vice versa.
+  const tilt=Math.max(-10,Math.min(10,-stepX*1.5));
   el.style.setProperty('--drag-tilt',tilt.toFixed(2)+'deg');
+  clearTimeout(dragState.tiltTimer);
+  dragState.tiltTimer=setTimeout(function(){
+    if(dragState && dragState.moved) el.style.setProperty('--drag-tilt','0deg');
+  },90);
   showDragTarget(boardSquareAtPoint(e,rect).alg);
 }
 
@@ -4453,6 +4460,7 @@ function boardPointerUp(e){
   const wasMoved = dragState.moved;
   const wasQuickTap = !wasMoved && performance.now()-dragState.startedAt < 350;
   const fromAlg = dragState.fromAlg;
+  if(dragState) clearTimeout(dragState.tiltTimer);
   if(el) {
     el.classList.remove('dragging');
     el.style.removeProperty('--drag-tilt');
