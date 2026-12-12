@@ -94,7 +94,7 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(246,201,69,.55);
 .sq.last-from,.sq.last-to{box-shadow:inset 0 0 0 999px rgba(246,201,69,.34)}.sq.flash-good{box-shadow:inset 0 0 0 999px rgba(139,195,74,.38)}.sq.sel{box-shadow:inset 0 0 0 999px rgba(246,201,69,.5)}.sq.check-glow{box-shadow:inset 0 0 0 999px rgba(229,106,93,.62)}
 .coord{position:absolute;z-index:1;font-size:clamp(8px,1.5vw,12px);font-weight:800;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.12)}.coord.rank{top:5px;left:5px}.coord.file{right:5px;bottom:4px;text-transform:lowercase}.sq.light .coord{color:rgba(118,150,86,.8)}.sq.dark .coord{color:rgba(238,238,210,.72)}
 .squares-grid{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
-#pieceLayer{position:absolute;inset:0;z-index:3;pointer-events:none}#moveBadgeLayer{position:absolute;inset:0;z-index:8;pointer-events:none}.piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;transition:left .28s var(--ease-out),top .28s var(--ease-out),transform .18s var(--ease-out),filter .18s;will-change:left,top;pointer-events:auto;z-index:3}.piece svg,.piece img{display:block;width:91%;height:91%;max-width:100%;max-height:100%;object-fit:contain;filter:none}.piece.lifted{transform:none;filter:none}.piece.dragging{transition:none;z-index:9;transform:scale(1.06);filter:none}.piece.pop-in{animation:pieceIn .25s var(--ease-out)}.piece.vanish{animation:pieceOut .23s var(--ease-out) forwards}.piece-ghost{opacity:.16;filter:none;z-index:2}.piece.soft-pop,.piece.tap-bounce{animation:piecePop .22s var(--ease-out)}
+#pieceLayer{position:absolute;inset:0;z-index:3;pointer-events:none}#moveBadgeLayer{position:absolute;inset:0;z-index:8;pointer-events:none}.piece{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;transition:left .28s var(--ease-out),top .28s var(--ease-out),transform .18s var(--ease-out),filter .18s;will-change:left,top;pointer-events:auto;z-index:3}.piece svg,.piece img{display:block;width:91%;height:91%;max-width:100%;max-height:100%;object-fit:contain;filter:none}.piece.lifted{transform:none;filter:none}.piece.dragging{transition:none;z-index:9;transform-origin:50% 100%;transform:rotate(var(--drag-tilt,0deg)) scale(1.75);filter:none}.drag-drop-target{position:absolute;z-index:2;width:15.2%;height:15.2%;border-radius:50%;background:rgba(0,0,0,.15);pointer-events:none;transform:translate(-50%,-50%)}.piece.pop-in{animation:pieceIn .25s var(--ease-out)}.piece.vanish{animation:pieceOut .23s var(--ease-out) forwards}.piece-ghost{opacity:.16;filter:none;z-index:2}.piece.soft-pop,.piece.tap-bounce{animation:piecePop .22s var(--ease-out)}
 @keyframes pieceIn{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}@keyframes pieceOut{to{opacity:0;transform:scale(.6)}}@keyframes piecePop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
 .dot,.ring{position:absolute;z-index:1;pointer-events:none}.dot{width:22%;height:22%;border-radius:50%;background:rgba(36,35,33,.17);box-shadow:0 1px 2px rgba(0,0,0,.08)}.ring{inset:13%;border-radius:50%;border:5px solid rgba(36,35,33,.16)}
 .board-shroud{position:absolute;inset:0;display:none;background:rgba(21,20,18,.44);z-index:10}.board-shroud.show{display:block}.promo-row{position:absolute;z-index:20;display:flex;gap:7px;padding:10px;border-radius:15px;background:rgba(48,47,44,.96);box-shadow:var(--shadow-soft)}.promo-choice{width:58px;height:58px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center}.promo-choice:hover{background:var(--surface-3)}.promo-choice svg{width:48px;height:48px}
@@ -424,8 +424,8 @@ body::before{background:radial-gradient(380px 240px at 50% 100%,rgba(157,206,130
   </header>
   <div id="mainArea"></div>
   <footer class="footer-row"><div id="puzzleCounter">Puzzle 1</div><div class="icon-row"><button class="btn-icon" id="soundBtn" title="Sound" aria-label="Toggle sound"></button><button class="btn-icon" id="flipBtn" title="Flip board" aria-label="Flip board"></button></div></footer>
-  <div class="modal-overlay" id="statsOverlay" aria-hidden="true"><section class="modal-card"><div class="modal-head"><div><div class="card-kicker">Progress</div><div class="modal-title">Stats latihan</div></div><button class="modal-close" id="statsCloseBtn" aria-label="Tutup">×</button></div><p class="modal-sub">Your saved puzzle performance.</p><div class="stats-grid"><div class="stats-tile"><div class="metric-label">Current rating</div><div class="metric-value accent" id="statsRating">1200</div></div><div class="stats-tile"><div class="metric-label">Best rating</div><div class="metric-value" id="statsBestRating">1200</div></div><div class="stats-tile"><div class="metric-label">Played</div><div class="metric-value" id="statsPlayed">0</div></div><div class="stats-tile"><div class="metric-label">Accuracy</div><div class="metric-value" id="statsAccuracy">—</div></div><div class="stats-tile"><div class="metric-label">Solved</div><div class="metric-value good" id="statsSolved">0</div></div><div class="stats-tile"><div class="metric-label">Missed</div><div class="metric-value bad" id="statsFailed">0</div></div></div></section></div>
-  <div class="modal-overlay" id="settingsOverlay" aria-hidden="true"><section class="modal-card"><div class="modal-head"><div><div class="card-kicker">Preferences</div><div class="modal-title">Settings</div></div><button class="modal-close" id="settingsCloseBtn" aria-label="Tutup">×</button></div><div class="settings-row"><div><strong>Sound</strong><small>Putar efek langkah dan hasil puzzle.</small></div><button class="toggle" id="soundToggle" aria-label="Toggle sound"></button></div><div class="settings-row"><div><strong>Flip board</strong><small>Ubah orientasi papan catur.</small></div><button class="toggle" id="flipToggle" aria-label="Flip board"></button></div><div class="settings-row"><div><strong>Reset progress</strong><small>Delete local rating and stats.</small></div><button class="btn btn-danger btn-sm" id="resetProgressBtn">Reset</button></div></section></div>
+  <div class="modal-overlay" id="statsOverlay" aria-hidden="true"><section class="modal-card"><div class="modal-head"><div><div class="card-kicker">Progress</div><div class="modal-title">Training stats</div></div><button class="modal-close" id="statsCloseBtn" aria-label="Close">×</button></div><p class="modal-sub">Your saved puzzle performance.</p><div class="stats-grid"><div class="stats-tile"><div class="metric-label">Current rating</div><div class="metric-value accent" id="statsRating">1200</div></div><div class="stats-tile"><div class="metric-label">Best rating</div><div class="metric-value" id="statsBestRating">1200</div></div><div class="stats-tile"><div class="metric-label">Played</div><div class="metric-value" id="statsPlayed">0</div></div><div class="stats-tile"><div class="metric-label">Accuracy</div><div class="metric-value" id="statsAccuracy">—</div></div><div class="stats-tile"><div class="metric-label">Solved</div><div class="metric-value good" id="statsSolved">0</div></div><div class="stats-tile"><div class="metric-label">Missed</div><div class="metric-value bad" id="statsFailed">0</div></div></div></section></div>
+  <div class="modal-overlay" id="settingsOverlay" aria-hidden="true"><section class="modal-card"><div class="modal-head"><div><div class="card-kicker">Preferences</div><div class="modal-title">Settings</div></div><button class="modal-close" id="settingsCloseBtn" aria-label="Close">×</button></div><div class="settings-row"><div><strong>Sound</strong><small>Play move and puzzle-result sounds.</small></div><button class="toggle" id="soundToggle" aria-label="Toggle sound"></button></div><div class="settings-row"><div><strong>Flip board</strong><small>Flip the board orientation.</small></div><button class="toggle" id="flipToggle" aria-label="Flip board"></button></div><div class="settings-row"><div><strong>Reset progress</strong><small>Delete local rating and stats.</small></div><button class="btn btn-danger btn-sm" id="resetProgressBtn">Reset</button></div></section></div>
   <div class="review-overlay" id="reviewOverlay" aria-hidden="true"><button id="reviewCloseBtn"></button><div id="reviewTabs"></div><div id="reviewBoard"></div><div id="reviewResult"></div><div id="reviewMeta"></div><button id="reviewPrevBtn"></button><button id="reviewNextMoveBtn"></button><button id="reviewNextBtn"></button><div id="reviewMoveNote"></div></div>
 </div>
 <script>
@@ -4318,8 +4318,9 @@ function renderPromotionPicker(){
   });
 }
 
-let dragState = null; // {fromAlg, pointerId, moved, startX, startY, pieceChar} while a piece is being pressed/dragged
+let dragState = null; // active pointer drag state
 let dragGhostEl = null; // faint silhouette left behind at the origin square while dragging
+let dragTargetEl = null; // translucent drop-location guide
 
 function showDragGhost(alg, pieceChar){
   removeDragGhost();
@@ -4335,6 +4336,39 @@ function showDragGhost(alg, pieceChar){
 }
 function removeDragGhost(){
   if(dragGhostEl){ dragGhostEl.remove(); dragGhostEl=null; }
+}
+function removeDragTarget(){
+  if(dragTargetEl){ dragTargetEl.remove(); dragTargetEl=null; }
+}
+function showDragTarget(alg){
+  const board=document.getElementById('boardGrid');
+  if(!board) return;
+  if(!dragTargetEl){
+    dragTargetEl=document.createElement('div');
+    dragTargetEl.className='drag-drop-target';
+    board.appendChild(dragTargetEl);
+  }
+  const pos=squarePos(alg);
+  dragTargetEl.style.left=(pos.left+6.25)+'%';
+  dragTargetEl.style.top=(pos.top+6.25)+'%';
+}
+function boardSquareAtPoint(e,rect){
+  const relX=(e.clientX-rect.left)/rect.width, relY=(e.clientY-rect.top)/rect.height;
+  const col=Math.max(0,Math.min(7,Math.floor(relX*8)));
+  const row=Math.max(0,Math.min(7,Math.floor(relY*8)));
+  const file=state.boardFlipped?7-col:col;
+  const rank=state.boardFlipped?row:7-row;
+  return { alg:FILES[file]+(rank+1), relX:relX, relY:relY };
+}
+function positionDraggedPiece(e,el){
+  const board=document.getElementById('boardGrid');
+  if(!board||!el) return null;
+  const rect=board.getBoundingClientRect();
+  if(!rect.width) return null;
+  // The pointer is the bottom-center anchor of the 1.75x piece.
+  el.style.left=(((e.clientX-rect.left)/rect.width)*100-6.25)+'%';
+  el.style.top=(((e.clientY-rect.top)/rect.height)*100-12.5)+'%';
+  return rect;
 }
 
 function resolveSquareFromTarget(target){
@@ -4375,6 +4409,7 @@ function boardPointerDown(e){
       dragState = { fromAlg:alg, pointerId:e.pointerId, moved:false, startX:e.clientX, startY:e.clientY, startedAt:performance.now(), pieceChar:piece };
       try{ pieceDiv.setPointerCapture(e.pointerId); }catch(err){}
       pieceDiv.classList.add('dragging');
+      positionDraggedPiece(e,pieceDiv);
     }
     return;
   }
@@ -4394,12 +4429,11 @@ function boardPointerMove(e){
   const el = document.querySelector('.piece.dragging');
   const boardEl = document.getElementById('boardGrid');
   if(!el || !boardEl) return;
-  const rect = boardEl.getBoundingClientRect();
-  if(!rect.width) return;
-  const leftPct = ((e.clientX-rect.left)/rect.width)*100 - 6.25;
-  const topPct = ((e.clientY-rect.top)/rect.height)*100 - 6.25;
-  el.style.left = leftPct+'%';
-  el.style.top = topPct+'%';
+  const rect = positionDraggedPiece(e,el);
+  if(!rect) return;
+  const tilt=Math.max(-10,Math.min(10,dx/12));
+  el.style.setProperty('--drag-tilt',tilt.toFixed(2)+'deg');
+  showDragTarget(boardSquareAtPoint(e,rect).alg);
 }
 
 function triggerPieceTap(pieceDiv){
@@ -4419,10 +4453,16 @@ function boardPointerUp(e){
   const wasMoved = dragState.moved;
   const wasQuickTap = !wasMoved && performance.now()-dragState.startedAt < 350;
   const fromAlg = dragState.fromAlg;
-  if(el) el.classList.remove('dragging');
+  if(el) {
+    el.classList.remove('dragging');
+    el.style.removeProperty('--drag-tilt');
+    el.style.removeProperty('transform-origin');
+  }
   removeDragGhost();
+  removeDragTarget();
   dragState = null;
   if(!wasMoved){
+    syncPieceDOM();
     if(wasQuickTap) triggerPieceTap(el);
     return; // simple tap: selection already handled in pointerdown
   }
@@ -4430,13 +4470,9 @@ function boardPointerUp(e){
   const boardEl = document.getElementById('boardGrid');
   const rect = boardEl.getBoundingClientRect();
   if(!rect.width){ syncPieceDOM(); return; }
-  const relX = (e.clientX-rect.left)/rect.width, relY = (e.clientY-rect.top)/rect.height;
-  if(relX<0||relX>1||relY<0||relY>1){ syncPieceDOM(); return; }
-  const colFromLeft = Math.max(0,Math.min(7,Math.floor(relX*8)));
-  const rowFromTop = Math.max(0,Math.min(7,Math.floor(relY*8)));
-  const file = state.boardFlipped ? 7-colFromLeft : colFromLeft;
-  const rank = state.boardFlipped ? rowFromTop : 7-rowFromTop;
-  const toAlg = FILES[file]+(rank+1);
+  const point=boardSquareAtPoint(e,rect);
+  if(point.relX<0||point.relX>1||point.relY<0||point.relY>1){ syncPieceDOM(); return; }
+  const toAlg=point.alg;
 
   if(state.legalTargets.indexOf(toAlg)!==-1) tryMove(fromAlg, toAlg);
   else syncPieceDOM(); // not a legal square -> snap back to origin
